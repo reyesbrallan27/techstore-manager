@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TechStore Manager - versión móvil tipo AdminLTE" />
+  <title>TechStore Manager | Mobile Admin</title>
+  <style>
+    :root{--bg:#07111f;--bg-2:#0b1728;--sidebar:#0a1220;--panel:rgba(15,27,46,.86);--panel-solid:#101c31;--text:#e5f0ff;--muted:#8ea3bd;--line:rgba(148,163,184,.18);--cyan:#22d3ee;--green:#34d399;--yellow:#fbbf24;--red:#fb7185;--purple:#a78bfa;--shadow:0 24px 80px rgba(0,0,0,.35);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;min-height:100vh;color:var(--text);background:radial-gradient(circle at top left,rgba(34,211,238,.20),transparent 28rem),radial-gradient(circle at bottom right,rgba(167,139,250,.14),transparent 30rem),linear-gradient(135deg,var(--bg) 0%,var(--bg-2) 100%)}button,input{font:inherit}button{-webkit-tap-highlight-color:transparent}h1,h2,p{margin:0}.admin-shell{min-height:100vh;display:grid;grid-template-columns:280px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;padding:22px;background:linear-gradient(180deg,rgba(10,18,32,.98),rgba(8,15,27,.98));border-right:1px solid var(--line);box-shadow:18px 0 45px rgba(0,0,0,.25);z-index:20}.sidebar-brand{display:flex;align-items:center;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--line)}.brand-mark{width:50px;height:50px;display:grid;place-items:center;border-radius:18px;color:#06111f;font-weight:950;letter-spacing:-.08em;background:linear-gradient(135deg,var(--cyan),var(--green));box-shadow:0 0 32px rgba(34,211,238,.35)}.sidebar-brand strong,.sidebar-brand span{display:block}.sidebar-brand strong{font-size:1.15rem;letter-spacing:-.03em}.sidebar-brand span{color:var(--muted);font-size:.86rem;font-weight:700}.sidebar-menu{display:grid;gap:8px;margin-top:24px}.menu-item{display:flex;align-items:center;gap:12px;padding:13px 14px;color:var(--muted);text-decoration:none;font-weight:850;border:1px solid transparent;border-radius:16px;transition:.2s ease}.menu-item span{width:28px;height:28px;display:grid;place-items:center;border-radius:10px;background:rgba(148,163,184,.10);color:var(--cyan)}.menu-item:hover,.menu-item.active{color:var(--text);background:rgba(34,211,238,.10);border-color:rgba(34,211,238,.22)}.sidebar-card{margin-top:24px;padding:16px;border-radius:20px;background:linear-gradient(145deg,rgba(34,211,238,.10),rgba(52,211,153,.08));border:1px solid rgba(34,211,238,.20)}.sidebar-card small,.sidebar-card strong,.sidebar-card p{display:block}.sidebar-card small{color:var(--cyan);font-weight:900;text-transform:uppercase;letter-spacing:.12em}.sidebar-card strong{margin-top:8px;font-size:1rem}.sidebar-card p{margin-top:8px;color:var(--muted);line-height:1.5;font-size:.88rem}.admin-main{min-width:0;display:flex;flex-direction:column}.topbar{position:sticky;top:0;z-index:15;min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px clamp(16px,3vw,34px);background:rgba(7,17,31,.72);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:14px;color:var(--text);background:rgba(15,27,46,.9);cursor:pointer;font-size:1.25rem}.eyebrow{color:var(--cyan);font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:.14em}h1{margin-top:3px;font-size:clamp(1.1rem,3vw,1.55rem);letter-spacing:-.04em}h2{margin-top:4px;font-size:clamp(1.15rem,3vw,1.55rem);letter-spacing:-.04em}.topbar-actions{display:flex;align-items:center;gap:10px}.status-dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 18px rgba(52,211,153,.9)}.status-pill,.panel-badge,.category-chip,.stock,.id-chip{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:900}.status-pill{padding:10px 13px;color:#06111f;background:linear-gradient(135deg,var(--cyan),var(--green))}.dashboard-content{width:min(1500px,100%);margin:0 auto;padding:clamp(16px,3vw,34px);flex:1}.hero-panel,.panel,.stat-card{border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);backdrop-filter:blur(18px)}.hero-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;padding:clamp(22px,4vw,36px);border-radius:28px}.hero-panel:before{content:"";position:absolute;inset:-50% auto auto 40%;width:520px;height:520px;background:radial-gradient(circle,rgba(34,211,238,.18),transparent 68%);pointer-events:none}.hero-copy,.terminal-card{position:relative;z-index:1}.hero-copy h2{max-width:720px;font-size:clamp(2rem,6vw,4.6rem);line-height:.95;letter-spacing:-.08em}.hero-copy p:not(.eyebrow){max-width:700px;margin-top:16px;color:var(--muted);line-height:1.7}.terminal-card{display:grid;align-content:center;gap:12px;padding:22px;border:1px solid rgba(34,211,238,.22);border-radius:24px;background:rgba(3,7,18,.55)}.terminal-dot{width:54px;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--red) 0 28%,var(--yellow) 28% 60%,var(--green) 60% 100%)}.terminal-card code{padding:12px 14px;border-radius:14px;color:#b7f7ff;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.12);font-size:.9rem;white-space:nowrap}.stats-grid{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.stat-card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px}.stat-icon{width:50px;height:50px;flex:0 0 auto;display:grid;place-items:center;border-radius:18px;color:#06111f;font-weight:950;background:linear-gradient(135deg,var(--cyan),var(--purple))}.stat-card p,.stat-card span{color:var(--muted);font-weight:800}.stat-card p{font-size:.82rem}.stat-card strong{display:block;margin:2px 0;font-size:clamp(1.35rem,3vw,1.85rem);letter-spacing:-.05em;word-break:break-word}.stat-card span{font-size:.78rem}.alert{display:none;margin-top:16px;padding:14px 16px;border-radius:18px;font-weight:800;line-height:1.5}.alert.show{display:block}.alert-success{color:#bbf7d0;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.22)}.alert-error{color:#fecdd3;background:rgba(251,113,133,.10);border:1px solid rgba(251,113,133,.22)}.admin-grid{margin-top:18px;display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;align-items:start}.left-column,.right-column{display:grid;gap:18px}.panel{padding:20px;border-radius:26px}.panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.panel-header.compact{margin-bottom:14px}.panel-badge{padding:8px 11px;color:#06111f;background:var(--cyan);font-size:.78rem}.product-form,.search-form{display:grid;gap:14px}.product-form label{display:grid;gap:8px;color:var(--text);font-size:.88rem;font-weight:900}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}input{width:100%;padding:13px 14px;color:var(--text);background:rgba(2,6,23,.42);border:1px solid var(--line);border-radius:16px;outline:none;transition:.2s ease}input::placeholder{color:#61738c}input:focus{border-color:rgba(34,211,238,.85);box-shadow:0 0 0 4px rgba(34,211,238,.12)}.button-group,.search-form{display:flex;gap:10px;flex-wrap:wrap}.search-form input{flex:1 1 160px}.btn{border:0;border-radius:15px;padding:12px 16px;cursor:pointer;font-weight:950;transition:transform .2s ease,box-shadow .2s ease,opacity .2s ease}.btn:hover{transform:translateY(-1px)}.btn-primary{color:#06111f;background:linear-gradient(135deg,var(--cyan),var(--green));box-shadow:0 14px 28px rgba(34,211,238,.18)}.btn-ghost{color:var(--text);background:rgba(148,163,184,.12);border:1px solid var(--line)}.btn-small{padding:9px 11px;border-radius:12px;font-size:.82rem}.btn-edit{color:#bfdbfe;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.18)}.btn-delete{color:#fecdd3;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.18)}.table-wrapper{width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:15px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.10em}td{color:#cbd7e8;font-weight:760}.product-name{color:var(--text);font-weight:950}.id-chip{padding:7px 10px;color:var(--cyan);background:rgba(34,211,238,.10)}.category-chip{padding:7px 10px;color:#a7f3d0;background:rgba(52,211,153,.10)}.stock{min-width:38px;padding:7px 10px;color:#dbeafe;background:rgba(56,189,248,.10)}.stock.low{color:#fde68a;background:rgba(251,191,36,.12)}.actions{display:flex;gap:8px}.empty-text{color:var(--muted);font-weight:800}.timeline{display:grid;gap:14px}.timeline article{display:flex;gap:12px;align-items:start}.timeline article>span{width:11px;height:11px;margin-top:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px rgba(34,211,238,.75)}.timeline strong{display:block;font-size:.94rem}.timeline p{margin-top:3px;color:var(--muted);font-size:.84rem;font-weight:700}.footer{display:flex;justify-content:space-between;gap:12px;padding:18px clamp(16px,3vw,34px);color:var(--muted);border-top:1px solid var(--line);font-size:.86rem;font-weight:800}.overlay{display:none}@media(max-width:1180px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-grid,.hero-panel{grid-template-columns:1fr}}@media(max-width:860px){.admin-shell{grid-template-columns:1fr}.sidebar{position:fixed;left:0;transform:translateX(-105%);width:min(84vw,310px);transition:transform .22s ease}.sidebar.open{transform:translateX(0)}.overlay.show{display:block;position:fixed;inset:0;z-index:18;border:0;background:rgba(2,6,23,.62)}.menu-toggle{display:grid;place-items:center}.topbar{justify-content:start}.topbar-actions{margin-left:auto}}@media(max-width:640px){.dashboard-content{padding:14px}.topbar{min-height:70px;padding:12px 14px}.status-pill{display:none}.hero-panel,.panel,.stat-card{border-radius:22px}.hero-copy h2{font-size:clamp(2.2rem,13vw,3.4rem)}.terminal-card code{white-space:normal}.stats-grid,.field-grid{grid-template-columns:1fr}.button-group,.search-form,.btn{width:100%}.footer{flex-direction:column}table,thead,tbody,th,td,tr{display:block}thead{display:none}tr{padding:14px;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;background:rgba(2,6,23,.28)}td{display:flex;justify-content:space-between;gap:16px;border-bottom:0;padding:10px 0;white-space:normal}td:before{content:attr(data-label);color:var(--muted);font-weight:950}.actions{flex-direction:column}}
+  </style>
+  <script type="module" crossorigin src="/assets/index-BUtulf53.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CsrG0WuZ.css">
+</head>
+<body>
+  <div id="root">
+    <div class="admin-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand"><div class="brand-mark">TS</div><div><strong>TechStore</strong><span>Manager</span></div></div>
+        <nav class="sidebar-menu" aria-label="Menú principal">
+          <a href="#dashboard" class="menu-item active"><span>⌂</span>Dashboard</a>
+          <a href="#productos" class="menu-item"><span>▣</span>Productos</a>
+          <a href="#buscar-id" class="menu-item"><span>⌕</span>Buscar ID</a>
+          <a href="#actividad" class="menu-item"><span>◷</span>Actividad</a>
+          <a href="#ajustes" class="menu-item"><span>⚙</span>Ajustes</a>
+        </nav>
+        <div class="sidebar-card"><small>Vista teléfono</small><strong>Diseño AdminLTE</strong><p>Esta maqueta funciona directo desde el navegador del celular, sin instalar nada.</p></div>
+      </aside>
+      <button class="overlay" id="overlay" type="button" aria-label="Cerrar menú"></button>
+      <div class="admin-main">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuBtn" type="button" aria-label="Abrir menú">☰</button>
+          <div><p class="eyebrow">Panel administrativo</p><h1>TechStore Manager</h1></div>
+          <div class="topbar-actions"><span class="status-dot"></span><span class="status-pill">Mobile Preview</span></div>
+        </header>
+        <main class="dashboard-content" id="dashboard">
+          <section class="hero-panel">
+            <div class="hero-copy"><p class="eyebrow">Control central de inventario</p><h2>Panel tecnológico para administrar productos</h2><p>Interfaz tipo AdminLTE: menú lateral, tarjetas de resumen, buscador, formulario y tabla. En React se conecta a la API REST real.</p></div>
+            <div class="terminal-card"><span class="terminal-dot"></span><code>GET /productos</code><code>POST /productos</code><code>PUT /productos/:id</code><code>DELETE /productos/:id</code></div>
+          </section>
+          <section class="stats-grid">
+            <article class="stat-card"><div class="stat-icon">▣</div><div><p>Productos</p><strong id="statProductos">5</strong><span>registros activos</span></div></article>
+            <article class="stat-card"><div class="stat-icon">◫</div><div><p>Stock total</p><strong id="statStock">73</strong><span>unidades disponibles</span></div></article>
+            <article class="stat-card"><div class="stat-icon">$</div><div><p>Valor inventario</p><strong id="statValor">$7.214.260</strong><span>estimado CLP</span></div></article>
+            <article class="stat-card"><div class="stat-icon">!</div><div><p>Stock crítico</p><strong id="statCritico">0</strong><span>productos ≤ 5</span></div></article>
+          </section>
+          <div class="alert alert-success" id="mensaje"></div>
+          <div class="alert alert-error" id="error"></div>
+          <section class="admin-grid">
+            <div class="left-column">
+              <section class="panel form-panel" id="productos">
+                <div class="panel-header"><div><p class="eyebrow">Operación CRUD</p><h2 id="formTitle">Nuevo producto</h2></div><span class="panel-badge" id="formBadge">POST</span></div>
+                <form class="product-form" id="productForm">
+                  <input type="hidden" id="editId" />
+                  <label>Nombre<input type="text" id="nombre" placeholder="Ej: Notebook Gamer ASUS" /></label>
+                  <label>Categoría<input type="text" id="categoria" placeholder="Ej: Computadores" /></label>
+                  <div class="field-grid"><label>Precio<input type="number" id="precio" min="1" placeholder="399990" /></label><label>Stock<input type="number" id="stock" min="0" step="1" placeholder="12" /></label></div>
+                  <div class="button-group"><button class="btn btn-primary" type="submit" id="saveBtn">Guardar</button><button class="btn btn-ghost" type="button" id="cancelBtn">Cancelar</button></div>
+                </form>
+              </section>
+              <section class="panel activity-panel" id="actividad">
+                <div class="panel-header"><div><p class="eyebrow">Actividad</p><h2>Últimos registros</h2></div></div>
+                <div class="timeline" id="timeline"></div>
+              </section>
+            </div>
+            <div class="right-column">
+              <section class="panel toolbar-panel" id="buscar-id">
+                <div class="panel-header compact"><div><p class="eyebrow">Consulta rápida</p><h2>Buscar producto por ID</h2></div></div>
+                <form class="search-form" id="searchForm"><input id="busquedaId" type="number" min="1" placeholder="Ej: 1" /><button class="btn btn-primary" type="submit">Buscar</button><button class="btn btn-ghost" type="button" id="showAllBtn">Mostrar todos</button></form>
+              </section>
+              <section class="panel table-panel">
+                <div class="panel-header"><div><p class="eyebrow">Inventario</p><h2>Productos disponibles</h2></div><span class="panel-badge" id="countBadge">5 registros</span></div>
+                <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Editar / Eliminar</th></tr></thead><tbody id="productRows"></tbody></table></div>
+              </section>
+            </div>
+          </section>
+        </main>
+        <footer class="footer"><span>TechStore Manager · Programación FrontEnd TI3031</span><span>Estudiante: Maximiliano E. · Fecha: 13/07/2026</span></footer>
+      </div>
+    </div>
+  </div>
+  <script>
+    if (window.location.protocol === "file:") {
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("overlay");
+      const menuBtn = document.getElementById("menuBtn");
+      const form = document.getElementById("productForm");
+      const searchForm = document.getElementById("searchForm");
+      const showAllBtn = document.getElementById("showAllBtn");
+      const cancelBtn = document.getElementById("cancelBtn");
+      const rows = document.getElementById("productRows");
+      const formatCLP = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
+      let productos = [
+        { id: 1, nombre: "Notebook Lenovo IdeaPad 3", categoria: "Computadores", precio: 499990, stock: 8 },
+        { id: 2, nombre: "Monitor Samsung 24 pulgadas", categoria: "Monitores", precio: 129990, stock: 14 },
+        { id: 3, nombre: "Teclado Mecánico Redragon", categoria: "Periféricos", precio: 45990, stock: 25 },
+        { id: 4, nombre: "SSD Kingston 1TB NVMe", categoria: "Almacenamiento", precio: 74990, stock: 16 },
+        { id: 5, nombre: "Router TP-Link Archer", categoria: "Redes", precio: 59990, stock: 10 }
+      ];
+      let vista = [...productos];
+      const toggleMenu = () => { sidebar.classList.toggle("open"); overlay.classList.toggle("show"); };
+      menuBtn.addEventListener("click", toggleMenu);
+      overlay.addEventListener("click", toggleMenu);
+      document.querySelectorAll(".menu-item").forEach(item => item.addEventListener("click", () => { sidebar.classList.remove("open"); overlay.classList.remove("show"); }));
+      const showMessage = (id, text) => { const el = document.getElementById(id); el.textContent = text; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); };
+      const resetForm = () => { form.reset(); document.getElementById("editId").value = ""; document.getElementById("formTitle").textContent = "Nuevo producto"; document.getElementById("formBadge").textContent = "POST"; document.getElementById("saveBtn").textContent = "Guardar"; };
+      const updateStats = () => {
+        const totalStock = productos.reduce((sum, p) => sum + p.stock, 0);
+        const valor = productos.reduce((sum, p) => sum + p.stock * p.precio, 0);
+        const critico = productos.filter(p => p.stock <= 5).length;
+        document.getElementById("statProductos").textContent = productos.length;
+        document.getElementById("statStock").textContent = totalStock;
+        document.getElementById("statValor").textContent = formatCLP.format(valor);
+        document.getElementById("statCritico").textContent = critico;
+        document.getElementById("countBadge").textContent = `${vista.length} registros`;
+      };
+      const renderTimeline = () => {
+        document.getElementById("timeline").innerHTML = productos.slice(0,4).map(p => `<article><span></span><div><strong>${p.nombre}</strong><p>${p.categoria} · stock ${p.stock}</p></div></article>`).join("") || '<p class="empty-text">Sin actividad registrada.</p>';
+      };
+      const render = () => {
+        rows.innerHTML = vista.map(p => `<tr><td data-label="ID"><span class="id-chip">#${p.id}</span></td><td data-label="Nombre" class="product-name">${p.nombre}</td><td data-label="Categoría"><span class="category-chip">${p.categoria}</span></td><td data-label="Precio">${formatCLP.format(p.precio)}</td><td data-label="Stock"><span class="stock ${p.stock <= 5 ? "low" : ""}">${p.stock}</span></td><td data-label="Acciones" class="actions"><button class="btn btn-small btn-edit" data-edit="${p.id}" type="button">Editar</button><button class="btn btn-small btn-delete" data-delete="${p.id}" type="button">Eliminar</button></td></tr>`).join("");
+        updateStats(); renderTimeline();
+      };
+      rows.addEventListener("click", (e) => {
+        const editId = e.target.dataset.edit;
+        const deleteId = e.target.dataset.delete;
+        if (editId) {
+          const p = productos.find(item => item.id === Number(editId));
+          document.getElementById("editId").value = p.id;
+          document.getElementById("nombre").value = p.nombre;
+          document.getElementById("categoria").value = p.categoria;
+          document.getElementById("precio").value = p.precio;
+          document.getElementById("stock").value = p.stock;
+          document.getElementById("formTitle").textContent = "Editar producto";
+          document.getElementById("formBadge").textContent = `ID ${p.id}`;
+          document.getElementById("saveBtn").textContent = "Actualizar";
+          window.scrollTo({ top: document.getElementById("productos").offsetTop - 80, behavior: "smooth" });
+        }
+        if (deleteId) {
+          productos = productos.filter(p => p.id !== Number(deleteId));
+          vista = [...productos];
+          render(); showMessage("mensaje", "Producto eliminado correctamente.");
+        }
+      });
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const idEdit = document.getElementById("editId").value;
+        const producto = {
+          nombre: document.getElementById("nombre").value.trim(),
+          categoria: document.getElementById("categoria").value.trim(),
+          precio: Number(document.getElementById("precio").value),
+          stock: Number(document.getElementById("stock").value)
+        };
+        if (!producto.nombre || !producto.categoria || producto.precio <= 0 || !Number.isInteger(producto.stock) || producto.stock < 0) {
+          showMessage("error", "Valida nombre, categoría, precio mayor a cero y stock no negativo."); return;
+        }
+        if (idEdit) {
+          productos = productos.map(p => p.id === Number(idEdit) ? { id: Number(idEdit), ...producto } : p);
+          showMessage("mensaje", "Producto actualizado correctamente.");
+        } else {
+          const nextId = productos.length ? Math.max(...productos.map(p => p.id)) + 1 : 1;
+          productos.push({ id: nextId, ...producto });
+          showMessage("mensaje", "Producto creado correctamente.");
+        }
+        vista = [...productos]; resetForm(); render();
+      });
+      cancelBtn.addEventListener("click", resetForm);
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = Number(document.getElementById("busquedaId").value);
+        if (!id) { vista = [...productos]; render(); return; }
+        const producto = productos.find(p => p.id === id);
+        vista = producto ? [producto] : [];
+        render(); showMessage(producto ? "mensaje" : "error", producto ? `Producto encontrado: ${producto.nombre}` : "Producto no encontrado.");
+      });
+      showAllBtn.addEventListener("click", () => { document.getElementById("busquedaId").value = ""; vista = [...productos]; render(); });
+      render();
+    }
+  </script>
+</body>
+</html>
